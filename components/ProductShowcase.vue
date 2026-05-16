@@ -10,7 +10,7 @@
       alt="Product image"
     />
     <div class="controls cardColor prodInfo">
-      <p class="title">
+      <p v-if="product.title" class="title">
         {{ product.title }}
       </p>
       <p v-if="product.description" class="sub">
@@ -27,7 +27,8 @@
           lineHeight: PreviewMode ? 'inherit' : '1.5rem',
         }"
         target="_blank"
-        :href="product.link"
+        rel="noopener noreferrer"
+        :href="product.link || '#'"
         ><p class="iconColor">{{ product.label }}</p></a
       >
     </div>
@@ -39,7 +40,7 @@ export default {
   props: ['product', 'colors', 'PreviewMode'],
   methods: {
     getTitle(e) {
-      return e.toLowerCase().split(' ').join('_')
+      return (e || 'product-image').toLowerCase().split(' ').join('_')
     },
   },
 }

@@ -13,7 +13,7 @@
       <button
         ref="downloadPackage"
         @click="downloadPackage"
-        class="inline-block bg-gray-700 leading-none text-2xl tracking-wide border-2 border-transparent font-extrabold p-6 rounded mt-12 select-none transition-colors duration-200 focus:outline-none"
+        class="inline-block bg-blue-100 leading-none text-2xl tracking-wide border-2 border-transparent font-extrabold p-6 rounded mt-12 select-none transition-colors duration-200 focus:outline-none"
         :title="
           downloadChecked
             ? ''
@@ -21,8 +21,8 @@
         "
         :class="
           downloadChecked
-            ? 'bg-emerald-600 cursor-pointer text-white focus:bg-emerald-500 hover:bg-emerald-500'
-            : 'cursor-not-allowed text-black'
+            ? 'bg-blue-800 cursor-pointer text-white focus:bg-blue-700 hover:bg-blue-700'
+            : 'cursor-not-allowed text-blue-900'
         "
       >
         Download as ZIP

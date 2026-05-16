@@ -1,6 +1,6 @@
 <template>
   <div
-    class="overflow-y-scroll max-hd border-t-0 border-4 border-black bg-gray-900"
+    class="overflow-y-scroll max-hd border-t-0 border-4 border-blue-900 bg-white"
   >
     <div :id="`Theme${theme}`">
       <html
@@ -17,17 +17,17 @@
           <meta v-if="!PreviewMode" name="robots" content="noindex, nofollow" />
           <meta
             name="author"
-            content="Spectrum Digital Business Card Generator"
+            content="spectrum"
           />
           <meta name="url" content="#" />
           <meta name="designer" content="" />
           <meta
             property="og:title"
-            :content="`${getFullname}'s Digital Business Card`"
+            :content="getExportTitle"
           />
           <meta
             property="twitter:title"
-            :content="`${getFullname}'s Digital Business Card`"
+            :content="getExportTitle"
           />
           <!-- prettier-ignore -->
           <script>
@@ -35,9 +35,9 @@
           </script>
 
           <link v-if="getCssHref" :href="getCssHref" rel="stylesheet" />
-          <title>{{ getFullname }}'s Digital Business Card</title>
+          <title>{{ getExportTitle }}</title>
           <style>
-            #body{ font-family: sans-serif; } input[type='range']::-moz-range-track { background: none; } input[type='range']::-moz-range-thumb { -moz-appearance: none; width: 1.5rem; height: 1.5rem; border-radius: {{theme === 1? '100%': '0.25rem'}}; border: none; background: {{colors.buttonBg.color}}; z-index: 3; cursor: pointer; } input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; border-radius: {{theme === 1? '100%': '0.25rem'}}; border: none; background: {{colors.buttonBg.color}}; z-index: 3; cursor: pointer; } .closeColor{ {{hasLightBG('mainBg') ? 'filter:invert(1) ':''}} } .topAction { {{ hasLightBG('logoBg') ? 'filter:invert(1) ':''}}} .iconColor{ color:#eee; {{hasLightBG('buttonBg') ? 'filter:invert(1)' : null}} } .cardColor{ {{hasLightBG('cardBg') && 'color:#222 !important'}} } .textColor{ {{hasLightBG('mainBg') ? 'color:#222 !important' : 'color:#eee !important'}} } .seekbarColor{  {{`background:${colors.buttonBg.color}80 !important`}} }
+            #body{ font-family: sans-serif; } input[type='range']::-moz-range-track { background: none; } input[type='range']::-moz-range-thumb { -moz-appearance: none; width: 1.5rem; height: 1.5rem; border-radius: {{theme === 1? '100%': '0.25rem'}}; border: none; background: {{colors.buttonBg.color}}; z-index: 3; cursor: pointer; } input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 1.5rem; height: 1.5rem; border-radius: {{theme === 1? '100%': '0.25rem'}}; border: none; background: {{colors.buttonBg.color}}; z-index: 3; cursor: pointer; } .closeColor{ {{hasLightBG('mainBg') ? 'filter:invert(1) ':''}} } .topAction { {{ hasLightBG('logoBg') ? 'filter:invert(1) ':''}}} .iconColor{ color:#eee; {{hasLightBG('buttonBg') ? 'filter:invert(1)' : null}} } .cardColor{ {{hasLightBG('cardBg') && 'color:#31459a !important'}} } .textColor{ color:#31459a !important } .seekbarColor{  {{`background:${colors.buttonBg.color}80 !important`}} }
           </style>
           <style v-if="theme == 3">
             #info{ border-left: 0.25rem dashed {{colors.buttonBg.color}} } .section{border-left: 0.25rem solid {{colors.buttonBg.color}}}
@@ -310,7 +310,7 @@
                   />
                 </div>
                 <ProductShowcase
-                  v-else-if="item.contentType == 'product' && item.title"
+                  v-else-if="item.contentType == 'product' && hasProductContent(item)"
                   :product="item"
                   :colors="colors"
                   :PreviewMode="PreviewMode"
@@ -341,14 +341,7 @@
             :style="{ backgroundColor: `${colors.mainBg.color}` }"
             class="textColor"
           >
-            Created with
-            <a
-              class="textColor"
-              href="https://enbizcard.vishnuraghav.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >EnBizCard</a
-            >
+            Created by Spectrum
           </footer>
         </body>
       </html>
@@ -404,6 +397,9 @@ export default {
       let ln = this.genInfo.lname
       return (fn + ln).length ? `${fn ? fn : ''}${ln ? ' ' + ln : ''}` : null
     },
+    getExportTitle() {
+      return this.getFullname ? `${this.getFullname} | spectrum` : 'spectrum'
+    },
     hasOnlyProfilePic() {
       return !(this.images.cover.url || this.images.logo.url)
     },
@@ -432,10 +428,39 @@ export default {
     },
   },
   methods: {
+    getWhatsAppHref(e) {
+      const message = 'Hello, I would like to learn about your Loan Product.'
+      const text = encodeURIComponent(message)
+      const rawValue = (e.value || '').trim()
+
+      if (/^https?:\/\//i.test(rawValue)) {
+        try {
+          const url = new URL(rawValue)
+          url.searchParams.set('text', message)
+          return url.toString()
+        } catch (error) {
+          // Fall through and treat the value as a phone number.
+        }
+      }
+
+      const number = rawValue.replace(/[^\d]/g, '')
+      return `https://wa.me/${number}?text=${text}`
+    },
+    hasProductContent(product) {
+      return Boolean(
+        product.image ||
+        product.title ||
+        product.description ||
+        product.price ||
+        product.label ||
+        product.link
+      )
+    },
     getHref(e) {
       let value = null
       if (e.name === 'Viber' && e.value)
         value = e.value.replace(/[\s\-()]/g, '').replace(/\+/, '%2B')
+      if (e.name === 'WhatsApp') return this.getWhatsAppHref(e)
       return e.href
         ? e.href + (value || e.value) + (e.hrefEnd ? e.hrefEnd : '')
         : value || e.value
@@ -478,7 +503,7 @@ export default {
     },
     sharingAlert() {
       this.showAlert(
-        'You are able to share your business card after completing the hosting process.\n\nCheck out the <a class="underline font-extrabold text-emerald-600 hover:text-emerald-500 transition-colors duration-200" href="/demo" target="_blank">demo</a> to test the functionality.'
+        'You are able to share your business card after completing the hosting process.\n\nCheck out the <a class="underline font-extrabold text-blue-800 hover:text-blue-700 transition-colors duration-200" href="/demo" target="_blank">demo</a> to test the functionality.'
       )
     },
     togglePlay(ref) {
@@ -521,7 +546,7 @@ export default {
     width: 100%;
     padding: 0;
     max-width: 30rem;
-    color: #eee;
+    color: #31459a;
     position: relative;
   }
   p {
@@ -885,7 +910,7 @@ export default {
     width: 100%;
     padding: 0;
     max-width: 30rem;
-    color: #eee;
+    color: #31459a;
     position: relative;
   }
   p {
@@ -1248,7 +1273,7 @@ export default {
     width: 100%;
     padding: 0;
     max-width: 30rem;
-    color: #eee;
+    color: #31459a;
     position: relative;
   }
   p {

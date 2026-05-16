@@ -1,16 +1,16 @@
 <template>
-  <div class="bg-gray-900 mx-auto text-gray-100" style="max-width: 960px">
+  <div class="bg-white mx-auto text-blue-900" style="max-width: 960px">
     <div class="px-4">
       <div class="flex items-start justify-between pt-8">
         <NuxtLink to="/">
           <div
             class="logo w-24"
             v-html="require(`~/assets/icons/logo.svg?include`)"
-            title="EnBizCard - An Open-Source Digital Business Card Generator"
+            title="Spectrum Credit Ltd"
           ></div
         ></NuxtLink>
         <a
-          class="font-extrabold tracking-wide leading-none shrink-0 p-3 border-2 text-white border-gray-700 rounded hover:bg-gray-700 focus:bg-gray-700 transition-colors duration-200"
+          class="font-extrabold tracking-wide leading-none shrink-0 p-3 border-2 text-blue-900 border-blue-200 rounded hover:bg-blue-100 focus:bg-blue-100 transition-colors duration-200"
           href="https://www.vishnuraghav.com/donate"
           target="_blank"
           >Donate</a
@@ -22,12 +22,12 @@
         >
           Hosting Guide
         </h1>
-        <h2 class="mt-8 text-lg md:text-xl w-full md:w-3/4 text-gray-200">
+        <h2 class="mt-8 text-lg md:text-xl w-full md:w-3/4 text-blue-800">
           Please follow the instructions as per your category to get your
           digital business card online.
         </h2>
 
-        <p class="mt-16 border px-4 py-3 rounded border-gray-700">
+        <p class="mt-16 border px-4 py-3 rounded border-blue-200">
           Your digital business card files are in the folder you just extracted
           from your downloaded ZIP file. This folder will be referred to as the
           "<span class="font-extrabold">bizcard folder</span>" throughout this
@@ -79,8 +79,8 @@
               business cards for you using
               <NuxtLink
                 to="/"
-                class="underline font-extrabold text-emerald-600 hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
-                >EnBizCard</NuxtLink
+                class="underline font-extrabold text-blue-800 hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
+                >spectrum</NuxtLink
               >.
             </li>
             <li>
@@ -88,8 +88,8 @@
               IT team to host it for you. Just send them the downloaded ZIP
               files and share the link to this
               <a
-                class="underline font-extrabold text-emerald-600 hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
-                href="https://enbizcard.vishnuraghav.com/hosting-guide"
+                class="underline font-extrabold text-blue-800 hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
+                href="/hosting-guide"
                 target="_blank"
                 >Hosting Guide</a
               >.
@@ -120,21 +120,21 @@
             You can host your digital business card using several free hosting
             services available such as
             <a
-              class="underline font-extrabold text-emerald-600 hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
+              class="underline font-extrabold text-blue-800 hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
               href="https://surge.sh"
               target="_blank"
               rel="noopener noreferrer"
               >Surge</a
             >,
             <a
-              class="underline font-extrabold text-emerald-600 hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
+              class="underline font-extrabold text-blue-800 hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
               href="https://pages.github.com/"
               target="_blank"
               rel="noopener noreferrer"
               >GitHub Pages</a
             >,
             <a
-              class="underline font-extrabold text-emerald-600 hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
+              class="underline font-extrabold text-blue-800 hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
               href="https://docs.gitlab.com/ee/user/project/pages/"
               target="_blank"
               rel="noopener noreferrer"
@@ -156,7 +156,7 @@
             If you got any doubt setting up your digital business card on any of
             these platforms, You can always
             <a
-              class="underline text-emerald-600 font-extrabold hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
+              class="underline text-blue-800 font-extrabold hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
               href="https://t.me/enbizcard"
               target="_blank"
               rel="noopener noreferrer"
@@ -170,7 +170,7 @@
             How do I update my business card details?
           </h3>
           <p class="mt-6">
-            EnBizCard does not store any data online for you to retrieve it for
+            spectrum does not store any data online for you to retrieve it for
             editing. So, every card has to be manually created from scratch.
           </p>
           <ul class="px-6 mt-6 list-outside list-disc">
@@ -178,8 +178,8 @@
               Visit
               <NuxtLink
                 to="/"
-                class="underline font-extrabold text-emerald-600 hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
-                >EnBizCard</NuxtLink
+                class="underline font-extrabold text-blue-800 hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
+                >spectrum</NuxtLink
               >
               and generate a new digital business card.
             </li>
@@ -202,8 +202,8 @@
               Visit
               <NuxtLink
                 to="/"
-                class="underline font-extrabold text-emerald-600 hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
-                >EnBizCard</NuxtLink
+                class="underline font-extrabold text-blue-800 hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
+                >spectrum</NuxtLink
               >
               and generate a digital business card.
             </li>
@@ -221,11 +221,10 @@
           </ul>
         </div>
       </div>
-      <Help />
       <div class="mt-24">
         Help me improve this guide on
         <a
-          class="underline text-emerald-600 font-extrabold hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
+          class="underline text-blue-800 font-extrabold hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
           href="https://github.com/vishnuraghavb/EnBizCard"
           target="_blank"
           rel="noopener noreferrer"
@@ -238,12 +237,15 @@
 </template>
 <script>
 import Footer from '@/components/Footer'
-import Help from '@/components/Help'
 
 export default {
+  head() {
+    return {
+      title: 'Hosting Guide | spectrum',
+    }
+  },
   components: {
     Footer,
-    Help,
   },
 }
 </script>

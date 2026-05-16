@@ -56,7 +56,7 @@
     <!-- ═══════════════ HERO ═══════════════ -->
     <header class="sbc-hero">
       <div class="sbc-hero__inner">
-        <div class="sbc-logo" v-html="require(`~/assets/icons/logo.svg?include`)" title="Spectrum Credit Digital Business Card Generator"></div>
+        <div class="sbc-logo" v-html="require(`~/assets/icons/logo.svg?include`)" title="Spectrum Credit Ltd"></div>
         <div class="sbc-hero__badge">Digital Card Builder</div>
         <h1 class="sbc-hero__heading">
           There When<br><em>You Need Us.</em>
@@ -407,7 +407,71 @@
           :downloadChecked="downloadChecked"
           :downloadPackage="downloadPackage"
         />
-        <Help />
+
+        <section id="bulk-download" class="sbc-section">
+          <div class="sbc-section__header">
+            <span class="sbc-step-num">08</span>
+            <h2 class="sbc-section__title">Bulk CSV Import</h2>
+          </div>
+          <div class="sbc-section__body">
+            <div class="sbc-field">
+              <label class="sbc-label" for="bulk-csv">Upload CSV</label>
+              <input
+                id="bulk-csv"
+                ref="bulkCsvInput"
+                class="sbc-input sbc-input--hidden"
+                type="file"
+                accept=".csv,text/csv"
+                @change="handleBulkCsvUpload"
+              />
+              <button class="sbc-upload-card" type="button" @click="$refs.bulkCsvInput.click()">
+                <span class="sbc-upload-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </span>
+                <span class="sbc-upload-card__copy">
+                  <span class="sbc-upload-card__title">{{ bulkImport.fileName || 'Choose a CSV file' }}</span>
+                  <span class="sbc-upload-card__subtitle">
+                    {{ bulkImport.records.length ? `${bulkImport.records.length} row(s) ready for export` : 'Excel-exported CSV files are supported here.' }}
+                  </span>
+                </span>
+                <span class="sbc-upload-card__action">{{ bulkImport.fileName ? 'Replace file' : 'Browse' }}</span>
+              </button>
+            </div>
+
+            <div class="sbc-inline-actions">
+              <button class="sbc-btn sbc-btn--ghost" type="button" @click="downloadBulkTemplate">
+                Download CSV template
+              </button>
+              <button
+                class="sbc-btn sbc-btn--primary"
+                type="button"
+                @click="downloadBulkPackage"
+                :disabled="!canDownloadBulk"
+                :class="{ 'sbc-btn--disabled': !canDownloadBulk }"
+              >
+                {{ bulkImport.exporting ? 'Building bulk ZIP...' : 'Download bulk ZIP' }}
+              </button>
+            </div>
+
+            <p class="sbc-hint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Save your Excel sheet as CSV first. The current form acts as the shared template for every imported card.
+            </p>
+
+            <p class="sbc-code-label">Supported columns</p>
+            <p class="sbc-code-block">{{ bulkTemplateColumns.join(', ') }}</p>
+
+            <div v-if="bulkImport.fileName || bulkImport.errors.length" class="sbc-bulk-status">
+              <p v-if="bulkImport.fileName">
+                <strong>{{ bulkImport.fileName }}</strong>
+                <span v-if="bulkImport.records.length"> • {{ bulkImport.records.length }} row(s) ready</span>
+              </p>
+              <p v-for="(error, index) in bulkImport.errors" :key="`bulk-error-${index}`" class="sbc-error-text">
+                {{ error }}
+              </p>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- ── RIGHT: LIVE PREVIEW ── -->
@@ -460,24 +524,24 @@
 
 /* ─── TOKENS ─────────────────────────────────────────── */
 :root {
-  --sbc-bg:        #080c12;
-  --sbc-surface:   #0f1520;
-  --sbc-surface-2: #141c2a;
-  --sbc-surface-3: #1a2336;
-  --sbc-border:    rgba(255,255,255,0.07);
-  --sbc-border-2:  rgba(255,255,255,0.12);
-  --sbc-text:      #e4ebf5;
-  --sbc-muted:     #5a6a84;
-  --sbc-muted-2:   #8296b0;
-  --sbc-accent:    #22d3a0;
-  --sbc-accent-2:  #1ab88a;
-  --sbc-accent-glow: rgba(34,211,160,0.18);
+  --sbc-bg:        #ffffff;
+  --sbc-surface:   #ffffff;
+  --sbc-surface-2: #f6f8ff;
+  --sbc-surface-3: #eef3ff;
+  --sbc-border:    rgba(49,69,154,0.12);
+  --sbc-border-2:  rgba(49,69,154,0.22);
+  --sbc-text:      #31459a;
+  --sbc-muted:     #6373b5;
+  --sbc-muted-2:   #4055a5;
+  --sbc-accent:    #31459a;
+  --sbc-accent-2:  #26387f;
+  --sbc-accent-glow: rgba(49,69,154,0.14);
   --sbc-danger:    #f26c6c;
   --sbc-radius:    14px;
   --sbc-radius-sm: 8px;
   --sbc-font:      'Bricolage Grotesque', system-ui, sans-serif;
   --sbc-mono:      'JetBrains Mono', monospace;
-  --sbc-shadow:    0 2px 24px rgba(0,0,0,0.4);
+  --sbc-shadow:    0 2px 24px rgba(49,69,154,0.12);
   --sbc-transition: 200ms cubic-bezier(0.4,0,0.2,1);
 }
 
@@ -494,17 +558,10 @@
 }
 
 /* ─── AMBIENT ORBS ───────────────────────────────────── */
-.bg-orb {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  filter: blur(80px);
-  z-index: 0;
-  opacity: 0.55;
-}
-.bg-orb--1 { width: 500px; height: 500px; top: -120px; left: -100px; background: radial-gradient(circle, rgba(34,211,160,0.15) 0%, transparent 70%); }
+.bg-orb { display: none; }
+.bg-orb--1 { width: 500px; height: 500px; top: -120px; left: -100px; background: radial-gradient(circle, rgba(49,69,154,0.15) 0%, transparent 70%); }
 .bg-orb--2 { width: 400px; height: 400px; top: 60vh; right: -80px; background: radial-gradient(circle, rgba(56,120,255,0.1) 0%, transparent 70%); }
-.bg-orb--3 { width: 350px; height: 350px; bottom: 10vh; left: 30%; background: radial-gradient(circle, rgba(34,211,160,0.07) 0%, transparent 70%); }
+.bg-orb--3 { width: 350px; height: 350px; bottom: 10vh; left: 30%; background: radial-gradient(circle, rgba(49,69,154,0.07) 0%, transparent 70%); }
 
 /* ─── HERO ───────────────────────────────────────────── */
 .sbc-hero {
@@ -517,7 +574,7 @@
   padding: 6rem 2.5rem 4rem;
 }
 .sbc-hero__inner { max-width: 640px; }
-.sbc-logo { width: 80px; margin-bottom: 2.5rem; }
+.sbc-logo { width: min(100%, 420px); margin-bottom: 2.5rem; }
 .sbc-hero__badge {
   display: inline-flex;
   align-items: center;
@@ -527,8 +584,8 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--sbc-accent);
-  border: 1px solid rgba(34,211,160,0.3);
-  background: rgba(34,211,160,0.08);
+  border: 1px solid rgba(49,69,154,0.3);
+  background: rgba(49,69,154,0.08);
   border-radius: 100px;
   padding: 0.3rem 0.9rem;
   margin-bottom: 1.5rem;
@@ -543,10 +600,7 @@
 }
 .sbc-hero__heading em {
   font-style: normal;
-  background: linear-gradient(135deg, var(--sbc-accent) 0%, #52d9c0 50%, var(--sbc-accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--sbc-accent);
 }
 .sbc-hero__sub {
   font-size: 1.1rem;
@@ -565,7 +619,7 @@
   display: block;
   width: 1px;
   height: 60px;
-  background: linear-gradient(to bottom, rgba(34,211,160,0.6), transparent);
+  background: linear-gradient(to bottom, rgba(49,69,154,0.6), transparent);
   margin: 0 auto;
   animation: scrollPulse 2s ease-in-out infinite;
 }
@@ -612,8 +666,8 @@
   font-weight: 700;
   font-family: var(--sbc-mono);
   color: var(--sbc-accent);
-  background: rgba(34,211,160,0.1);
-  border: 1px solid rgba(34,211,160,0.25);
+  background: rgba(49,69,154,0.1);
+  border: 1px solid rgba(49,69,154,0.25);
   border-radius: 6px;
   padding: 0.15rem 0.45rem;
   letter-spacing: 0.05em;
@@ -629,6 +683,14 @@
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
+}
+#step-8 {
+  position: relative;
+  z-index: 10;
+  overflow: visible;
+}
+#step-8 .sbc-section__body {
+  overflow: visible;
 }
 
 /* ─── FIELDS ─────────────────────────────────────────── */
@@ -656,8 +718,8 @@
 }
 .sbc-input:hover, .sbc-textarea:hover { border-color: var(--sbc-border-2); }
 .sbc-input:focus, .sbc-textarea:focus {
-  border-color: rgba(34,211,160,0.5);
-  box-shadow: 0 0 0 3px rgba(34,211,160,0.08);
+  border-color: rgba(49,69,154,0.5);
+  box-shadow: 0 0 0 3px rgba(49,69,154,0.08);
 }
 .sbc-input::placeholder, .sbc-textarea::placeholder { color: var(--sbc-muted); }
 .sbc-textarea { resize: vertical; line-height: 1.6; }
@@ -665,6 +727,79 @@
 .sbc-input--search { padding-left: 2.5rem; }
 
 /* ─── HINT ───────────────────────────────────────────── */
+.sbc-input--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.sbc-upload-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border-radius: var(--sbc-radius-sm);
+  border: 1px dashed rgba(49,69,154,0.35);
+  background:
+    radial-gradient(circle at top left, rgba(49,69,154,0.12), transparent 42%),
+    rgba(255,255,255,0.025);
+  color: var(--sbc-text);
+  text-align: left;
+  transition: border-color var(--sbc-transition), transform var(--sbc-transition), background var(--sbc-transition);
+}
+.sbc-upload-card:hover {
+  border-color: rgba(49,69,154,0.65);
+  transform: translateY(-1px);
+  background:
+    radial-gradient(circle at top left, rgba(49,69,154,0.18), transparent 46%),
+    rgba(255,255,255,0.04);
+}
+.sbc-upload-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  background: rgba(49,69,154,0.12);
+  color: var(--sbc-accent);
+  flex-shrink: 0;
+}
+.sbc-upload-card__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.sbc-upload-card__title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--sbc-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sbc-upload-card__subtitle {
+  font-size: 0.78rem;
+  color: var(--sbc-muted);
+}
+.sbc-upload-card__action {
+  margin-left: auto;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(49,69,154,0.28);
+  background: rgba(49,69,154,0.08);
+  color: var(--sbc-accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
 .sbc-hint {
   display: flex;
   align-items: flex-start;
@@ -674,6 +809,46 @@
   line-height: 1.5;
 }
 .sbc-hint svg { flex-shrink: 0; margin-top: 1px; }
+.sbc-code-label {
+  margin-top: 1rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sbc-muted-2);
+}
+.sbc-code-block {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--sbc-radius-sm);
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--sbc-border);
+  color: var(--sbc-muted-2);
+  font-family: var(--sbc-mono);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  word-break: break-word;
+}
+.sbc-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.sbc-bulk-status {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--sbc-radius-sm);
+  border: 1px solid var(--sbc-border);
+  background: rgba(255,255,255,0.03);
+  color: var(--sbc-muted-2);
+}
+.sbc-error-text {
+  margin-top: 0.5rem;
+  color: var(--sbc-danger);
+}
 
 /* ─── VALIDITY BADGE ─────────────────────────────────── */
 .sbc-validity-badge {
@@ -685,7 +860,7 @@
   border-radius: 100px;
   padding: 0.15rem 0.55rem;
 }
-.sbc-validity-badge.is-valid  { background: rgba(34,211,160,0.12); color: var(--sbc-accent); border: 1px solid rgba(34,211,160,0.3); }
+.sbc-validity-badge.is-valid  { background: rgba(49,69,154,0.12); color: var(--sbc-accent); border: 1px solid rgba(49,69,154,0.3); }
 .sbc-validity-badge.is-invalid { background: rgba(242,108,108,0.12); color: var(--sbc-danger); border: 1px solid rgba(242,108,108,0.3); }
 
 /* ─── BUTTONS ────────────────────────────────────────── */
@@ -704,12 +879,12 @@
 }
 .sbc-btn--primary {
   background: var(--sbc-accent);
-  color: #040a08;
+  color: #ffffff;
   padding: 0.85rem 1.75rem;
   font-size: 0.95rem;
-  box-shadow: 0 4px 20px rgba(34,211,160,0.3);
+  box-shadow: 0 4px 20px rgba(49,69,154,0.3);
 }
-.sbc-btn--primary:hover { background: #2de8b3; box-shadow: 0 6px 28px rgba(34,211,160,0.45); transform: translateY(-1px); }
+.sbc-btn--primary:hover { background: #4055a5; box-shadow: 0 6px 28px rgba(49,69,154,0.45); transform: translateY(-1px); }
 .sbc-btn--lg { padding: 1rem 2rem; font-size: 1rem; border-radius: var(--sbc-radius-sm); }
 .sbc-btn--ghost {
   background: transparent;
@@ -718,8 +893,16 @@
   padding: 0.65rem 1.2rem;
   font-size: 0.85rem;
 }
-.sbc-btn--ghost:hover { border-color: var(--sbc-accent); color: var(--sbc-accent); background: rgba(34,211,160,0.06); }
+.sbc-btn--ghost:hover { border-color: var(--sbc-accent); color: var(--sbc-accent); background: rgba(49,69,154,0.06); }
 .sbc-btn--add { width: 100%; justify-content: center; border-style: dashed; }
+.sbc-btn--disabled,
+.sbc-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
 
 /* ─── ACTION SEARCH + CHIPS ──────────────────────────── */
 .sbc-action-search.has-items { padding-top: 1rem; border-top: 1px solid var(--sbc-border); margin-top: 0.25rem; }
@@ -747,7 +930,7 @@
   transition: all var(--sbc-transition);
   outline: none;
 }
-.sbc-chip:hover { border-color: var(--sbc-accent); color: var(--sbc-text); background: rgba(34,211,160,0.07); }
+.sbc-chip:hover { border-color: var(--sbc-accent); color: var(--sbc-text); background: rgba(49,69,154,0.07); }
 .sbc-chip__icon { width: 18px; height: 18px; flex-shrink: 0; }
 
 /* ─── TOGGLE ─────────────────────────────────────────── */
@@ -763,7 +946,7 @@
   transition: all var(--sbc-transition);
   flex-shrink: 0;
 }
-.sbc-toggle.is-on { background: var(--sbc-accent); border-color: var(--sbc-accent); box-shadow: 0 0 16px rgba(34,211,160,0.3); }
+.sbc-toggle.is-on { background: var(--sbc-accent); border-color: var(--sbc-accent); box-shadow: 0 0 16px rgba(49,69,154,0.3); }
 .sbc-toggle__thumb {
   position: absolute;
   top: 3px;
@@ -795,7 +978,7 @@
   color: var(--sbc-muted-2);
 }
 .sbc-theme-btn:hover { border-color: var(--sbc-border-2); color: var(--sbc-text); }
-.sbc-theme-btn.is-active { border-color: var(--sbc-accent); color: var(--sbc-accent); background: rgba(34,211,160,0.08); box-shadow: 0 0 16px rgba(34,211,160,0.15); }
+.sbc-theme-btn.is-active { border-color: var(--sbc-accent); color: var(--sbc-accent); background: rgba(49,69,154,0.08); box-shadow: 0 0 16px rgba(49,69,154,0.15); }
 .sbc-theme-btn__letter { font-size: 1.4rem; font-weight: 800; line-height: 1; }
 .sbc-theme-btn__label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
 
@@ -813,11 +996,11 @@
   padding-top: 0;
 }
 .sbc-preview-device {
-  background: #060a10;
+  background: #ffffff;
   border: 1px solid var(--sbc-border-2);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+  box-shadow: 0 24px 80px rgba(49,69,154,0.16), 0 0 0 1px rgba(49,69,154,0.08);
   margin-top: 1.5rem;
 }
 .sbc-preview-device__bar {
@@ -856,8 +1039,8 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--sbc-accent);
-  background: rgba(34,211,160,0.1);
-  border: 1px solid rgba(34,211,160,0.25);
+  background: rgba(49,69,154,0.1);
+  border: 1px solid rgba(49,69,154,0.25);
   border-radius: 4px;
   padding: 0.15rem 0.45rem;
 }
@@ -880,7 +1063,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem 1.25rem;
-  background: rgba(8,12,18,0.9);
+  background: rgba(255,255,255,0.94);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--sbc-border);
 }
@@ -889,7 +1072,7 @@
   align-items: center;
   gap: 0.5rem;
   background: var(--sbc-accent);
-  color: #040a08;
+  color: #ffffff;
   border: none;
   border-radius: var(--sbc-radius-sm);
   font-family: var(--sbc-font);
@@ -903,7 +1086,7 @@
 .mobile-preview-btn__dot {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: rgba(4,10,8,0.4);
+  background: rgba(49,69,154,0.4);
   animation: livePulse 1.8s ease-in-out infinite;
 }
 .mobile-preview-btn.is-active .mobile-preview-btn__dot { animation: none; background: var(--sbc-muted); }
@@ -940,7 +1123,6 @@
   import Colour from '@/components/Colour'
   import Preview from '@/components/Preview'
   import Download from '@/components/Download'
-  import Help from '@/components/Help'
   import Footer from '@/components/Footer'
   import Cropper from '@/components/Cropper'
   import Vcard from '@/components/Vcard'
@@ -963,7 +1145,6 @@
       Colour,
       Preview,
       Download,
-      Help,
       Footer,
       Vcard,
       draggable,
@@ -991,9 +1172,9 @@
           cover: { url: null, blob: null, ext: null, mime: null, resized: null },
         },
         colors: {
-          logoBg: { color: `#059669`, openPalette: false },
-          mainBg: { color: `#ddd`, openPalette: false },
-          buttonBg: { color: `#059669`, openPalette: false },
+          logoBg: { color: `#ffffff`, openPalette: false },
+          mainBg: { color: `#ffffff`, openPalette: false },
+          buttonBg: { color: `#31459a`, openPalette: false },
           cardBg: { color: `#fff`, openPalette: false },
         },
         genInfo: {
@@ -1026,7 +1207,7 @@
             { name: 'Signal', icon: 'signal', href: 'https://signal.me/#p/', placeholder: '+XXXXXXXXXXXX', value: null, label: 'Signal number with country code (no spaces)', order: 8, isURL: 1 },
             { name: 'Telegram', icon: 'telegram', href: 'https://t.me/', placeholder: 'username', value: null, label: 'Telegram username', order: 9, isURL: 1 },
             { name: 'Matrix', icon: 'matrix', href: 'https://matrix.to/#/', placeholder: '@username:matrix.org', value: null, label: 'Matrix userID', order: 10, isURL: 1 },
-            { name: 'WhatsApp', icon: 'whatsapp', placeholder: 'https://wa.me/profileID', value: null, label: 'WhatsApp profile URL', order: 11, isURL: 1 },
+            { name: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/', hrefEnd: `?text=${encodeURIComponent('Hello, I would like to learn about your Loan Product.')}`, placeholder: '+XXXXXXXXXXXX', value: null, label: 'WhatsApp number with country code', order: 11, isURL: 1 },
             { name: 'Messenger', icon: 'messenger', href: 'https://m.me/', placeholder: 'username', value: null, label: 'Messenger username', order: 12, isURL: 1 },
             { name: 'Skype', icon: 'skype', href: 'skype:', hrefEnd: '?chat', placeholder: 'username', value: null, label: 'Skype username', order: 13, isURL: 1 },
             { name: 'Line', icon: 'line', href: 'https://line.me/ti/p/', placeholder: 'LINE ID', value: null, label: 'Line profile ID', order: 14, isURL: 1 },
@@ -1048,11 +1229,50 @@
         showPreview: false,
         scrollPos: null,
         opening: false,
+        bulkImport: {
+          fileName: null,
+          records: [],
+          errors: [],
+          exporting: false,
+        },
       }
     },
 
     computed: {
       ...mapState(['theme']),
+      bulkTemplateColumns() {
+        return [
+          'first_name',
+          'last_name',
+          'pronouns',
+          'title',
+          'business',
+          'address',
+          'description',
+          'mobile',
+          'office',
+          'home',
+          'sms',
+          'email',
+          'website',
+          'store',
+          'location',
+          'signal',
+          'telegram',
+          'matrix',
+          'whatsapp',
+          'messenger',
+          'skype',
+          'line',
+          'viber',
+          'wechat',
+          'calendar',
+          'xmpp',
+          'hosted_url',
+          'public_key',
+          'username',
+        ]
+      },
       getFullname() {
         let fn = this.genInfo.fname
         let ln = this.genInfo.lname
@@ -1067,6 +1287,9 @@
       },
       downloadChecked() {
         return this.downloadCheckList.filter((e) => e.checked).length == 3
+      },
+      canDownloadBulk() {
+        return this.downloadChecked && this.bulkImport.records.length > 0 && !this.bulkImport.exporting
       },
       username() {
         return this.getFullname
@@ -1115,7 +1338,7 @@
             if (e.isURL && e.value) {
               return {
                 title: e.name,
-                url: (e.href ? e.href : '') + e.value + (e.hrefEnd ? e.hrefEnd : ''),
+                url: this.getActionUrl(e),
               }
             }
             return false
@@ -1178,7 +1401,29 @@
         this.$refs.create.scrollIntoView({ behavior: 'smooth' })
       },
       getTitle(e) {
-        return e.toLowerCase().split(' ').join('_')
+        return (e || 'product-image').toLowerCase().split(' ').join('_')
+      },
+      getWhatsAppHref(e) {
+        const message = 'Hello, I would like to learn about your Loan Product.'
+        const text = encodeURIComponent(message)
+        const rawValue = (e.value || '').trim()
+
+        if (/^https?:\/\//i.test(rawValue)) {
+          try {
+            const url = new URL(rawValue)
+            url.searchParams.set('text', message)
+            return url.toString()
+          } catch (error) {
+            // Fall through and treat the value as a phone number.
+          }
+        }
+
+        const number = rawValue.replace(/[^\d]/g, '')
+        return `https://wa.me/${number}?text=${text}`
+      },
+      getActionUrl(e) {
+        if (e.name === 'WhatsApp') return this.getWhatsAppHref(e)
+        return (e.href ? e.href : '') + e.value + (e.hrefEnd ? e.hrefEnd : '')
       },
       addFeature() {
         this.featured.push({ title: 'Section title', content: [] })
@@ -1216,6 +1461,236 @@
       removeAction(type, index) {
         this.actions[type].unshift(this[type][index])
         this[type].splice(index, 1)
+      },
+      async handleBulkCsvUpload(event) {
+        const file = event.target.files && event.target.files[0]
+        this.bulkImport.fileName = file ? file.name : null
+        this.bulkImport.records = []
+        this.bulkImport.errors = []
+
+        if (!file) return
+
+        try {
+          const text = await file.text()
+          const { headers, rows } = this.parseCsv(text)
+          const { records, errors } = this.buildBulkRecords(headers, rows)
+          this.bulkImport.records = records
+          this.bulkImport.errors = errors
+          if (!records.length && !errors.length) {
+            this.bulkImport.errors = ['No usable rows were found in the CSV file.']
+          }
+        } catch (error) {
+          this.bulkImport.errors = ['The CSV file could not be read. Please confirm it is saved as plain CSV.']
+        }
+      },
+      parseCsv(text) {
+        const rows = []
+        let row = []
+        let value = ''
+        let insideQuotes = false
+
+        for (let i = 0; i < text.length; i++) {
+          const char = text[i]
+          const next = text[i + 1]
+
+          if (char === '"') {
+            if (insideQuotes && next === '"') {
+              value += '"'
+              i++
+            } else {
+              insideQuotes = !insideQuotes
+            }
+          } else if (char === ',' && !insideQuotes) {
+            row.push(value)
+            value = ''
+          } else if ((char === '\n' || char === '\r') && !insideQuotes) {
+            if (char === '\r' && next === '\n') i++
+            row.push(value)
+            rows.push(row)
+            row = []
+            value = ''
+          } else {
+            value += char
+          }
+        }
+
+        if (value.length || row.length) {
+          row.push(value)
+          rows.push(row)
+        }
+
+        const cleanedRows = rows
+          .map((currentRow) => currentRow.map((cell) => cell.trim()))
+          .filter((currentRow) => currentRow.some((cell) => cell.length))
+
+        return {
+          headers: cleanedRows[0] || [],
+          rows: cleanedRows.slice(1),
+        }
+      },
+      normalizeBulkHeader(value) {
+        return (value || '')
+          .toString()
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '_')
+          .replace(/^_+|_+$/g, '')
+      },
+      getBulkValue(row, aliases) {
+        for (const alias of aliases) {
+          if (row[alias]) return row[alias]
+        }
+        return null
+      },
+      buildBulkRecords(headers, rows) {
+        const normalizedHeaders = headers.map(this.normalizeBulkHeader)
+        const errors = []
+        const records = []
+        const usedUsernames = new Set()
+        const actionColumns = {
+          Mobile: ['mobile', 'cell', 'phone_mobile'],
+          Office: ['office', 'work', 'office_phone', 'work_phone'],
+          Home: ['home', 'home_phone'],
+          SMS: ['sms'],
+          Email: ['email', 'email_address'],
+          Website: ['website', 'site', 'url'],
+          Store: ['store', 'store_url'],
+          Location: ['location', 'map', 'map_url'],
+          Signal: ['signal'],
+          Telegram: ['telegram'],
+          Matrix: ['matrix'],
+          WhatsApp: ['whatsapp'],
+          Messenger: ['messenger', 'facebook_messenger'],
+          Skype: ['skype'],
+          Line: ['line'],
+          Viber: ['viber'],
+          WeChat: ['wechat'],
+          Calendar: ['calendar'],
+          XMPP: ['xmpp'],
+        }
+
+        rows.forEach((cells, index) => {
+          const rowNumber = index + 2
+          const row = normalizedHeaders.reduce((result, header, headerIndex) => {
+            if (header) result[header] = cells[headerIndex] || ''
+            return result
+          }, {})
+
+          if (!Object.values(row).some((value) => value && value.trim().length)) return
+
+          const genInfo = {
+            fname: this.getBulkValue(row, ['first_name', 'firstname', 'fname']),
+            lname: this.getBulkValue(row, ['last_name', 'lastname', 'lname', 'surname']),
+            pronouns: this.getBulkValue(row, ['pronouns']),
+            title: this.getBulkValue(row, ['title', 'job_title', 'position']),
+            biz: this.getBulkValue(row, ['business', 'biz', 'company', 'organization', 'organisation']),
+            addr: this.getBulkValue(row, ['address', 'addr', 'business_address']),
+            desc: this.getBulkValue(row, ['description', 'desc', 'business_description']),
+            key: this.getBulkValue(row, ['public_key', 'pgp_key', 'key']),
+          }
+
+          const primaryActions = Object.keys(actionColumns)
+            .map((actionName) => {
+              const value = this.getBulkValue(row, actionColumns[actionName])
+              if (!value) return null
+              return this.createActionValue(actionName, value)
+            })
+            .filter((action) => action)
+
+          const fullname = `${genInfo.fname || ''} ${genInfo.lname || ''}`.trim()
+          if (!fullname && !primaryActions.length) {
+            errors.push(`Row ${rowNumber} was skipped because it does not contain a name or any action values.`)
+            return
+          }
+
+          records.push({
+            rowNumber,
+            username: this.createBulkUsername(
+              this.getBulkValue(row, ['username', 'slug']),
+              fullname || this.getBulkValue(row, ['email', 'mobile']) || `card-${index + 1}`,
+              usedUsernames
+            ),
+            hostedURL: this.getBulkValue(row, ['hosted_url', 'hostedurl', 'url_hosted']),
+            genInfo,
+            primaryActions,
+          })
+        })
+
+        return { records, errors }
+      },
+      createActionValue(name, value) {
+        const action = [...this.primaryActions, ...this.actions.primaryActions].find(
+          (item) => item.name === name
+        )
+        return action ? { ...action, value } : null
+      },
+      slugifyValue(value) {
+        return (value || 'card')
+          .toString()
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '')
+      },
+      createBulkUsername(preferred, fallback, usedUsernames) {
+        let base = this.slugifyValue(preferred || fallback || 'card')
+        if (!base) base = 'card'
+        let username = base
+        let suffix = 2
+
+        while (usedUsernames.has(username)) {
+          username = `${base}${suffix}`
+          suffix++
+        }
+
+        usedUsernames.add(username)
+        return username
+      },
+      downloadBulkTemplate() {
+        const rows = [
+          this.bulkTemplateColumns,
+          [
+            'Jane',
+            'Doe',
+            'she/her',
+            'Account Manager',
+            'Spectrum Credit',
+            '123 Main Street',
+            'Relationship manager',
+            '+264811234567',
+            '',
+            '',
+            '',
+            'jane@example.com',
+            'https://example.com',
+            '',
+            '',
+            '',
+            'janedoe',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            '',
+            'janedoe',
+          ],
+        ]
+
+        const csv = rows
+          .map((row) =>
+            row
+              .map((value) => `"${(value || '').toString().replace(/"/g, '""')}"`)
+              .join(',')
+          )
+          .join('\r\n')
+
+        let blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+        saveAs(window.URL.createObjectURL(blob), 'digital-business-card-template.csv')
       },
       downloadVcard() {
         let blob = new Blob([this.$refs.vCard.$refs.vCard.innerText], { type: 'text/plain' })
@@ -1292,98 +1767,163 @@
         temp.innerHTML = tracker
         return temp
       },
-      downloadPackage() {
-        if (this.downloadChecked) {
-          this.PreviewMode = false
-          setTimeout(() => {
-            let el = new DOMParser().parseFromString(
-              this.$refs.html.$refs.html.outerHTML,
-              'text/html'
-            )
+      getThemeCss() {
+        switch (this.theme) {
+          case 1: return Theme1
+          case 2: return Theme2
+          case 3: return Theme3
+          default: return Theme1
+        }
+      },
+      waitForPreviewRender() {
+        return new Promise((resolve) => {
+          setTimeout(resolve, 250)
+        })
+      },
+      buildHtmlDocument() {
+        let el = new DOMParser().parseFromString(
+          this.$refs.html.$refs.html.outerHTML,
+          'text/html'
+        )
 
-            let styleLink = document.createElement('link')
-            styleLink.rel = 'stylesheet'
-            styleLink.href = './style.min.css'
-            el.querySelector('head').appendChild(styleLink)
+        let styleLink = document.createElement('link')
+        styleLink.rel = 'stylesheet'
+        styleLink.href = './style.min.css'
+        el.querySelector('head').appendChild(styleLink)
 
-            let qrcode = document.createElement('script')
-            qrcode.src = './qrcode.min.js'
-            el.querySelector('body').appendChild(qrcode)
+        let qrcode = document.createElement('script')
+        qrcode.src = './qrcode.min.js'
+        el.querySelector('body').appendChild(qrcode)
 
-            let modals = document.createElement('script')
-            modals.innerText =
-              'let m=document.getElementById("modal"),c=document.getElementById("close"),ki=document.getElementById("keyView"),cv=document.getElementById("copyView"),curl=document.getElementById("copyURL"),qrv=document.getElementById("qrView"),qr=document.getElementById("qr"),s=document.getElementById("share"),sqr=document.getElementById("showQR"),sk=document.getElementById("showKey");function tC(e){"2rem"==e.style.top?(e.style.visibility="visible",e.style.top="0px",e.style.opacity=1):(e.style.top="2rem",e.style.opacity=0,setTimeout(()=>{e.style.visibility="hidden"},200))}function dN(e){e.style.display="none"}window.addEventListener("load",()=>{document.querySelector("#topActions").style.display="flex",qr.innerHTML=new QRCode({content:window.location.href,container:"svg-viewbox",join:!0,ecl:"L",padding:0}).svg()}),navigator.canShare?s.addEventListener("click",()=>{navigator.share({title:document.title,text:"You can view my Digital Business Card here:",url:window.location.href})}):s.addEventListener("click",()=>{tC(m),cv.style.display="flex",dN(qrv),ki&&dN(ki)}),sqr.addEventListener("click",()=>{tC(m),qrv.style.display="block",dN(cv),ki&&dN(ki)}),sk&&sk.addEventListener("click",()=>{tC(m),ki&&(ki.style.display="flex"),dN(cv),dN(qrv)}),c.addEventListener("click",()=>tC(m)),curl.addEventListener("click",async()=>{let e=curl.querySelectorAll(".iconColor")[1];await navigator.clipboard.writeText(window.location.href).then(t=>{e.innerText="Copied",setTimeout(()=>{e.innerText="Copy URL"},1e3)})});'
-            el.querySelector('body').appendChild(modals)
+        let modals = document.createElement('script')
+        modals.innerText =
+          'let m=document.getElementById("modal"),c=document.getElementById("close"),ki=document.getElementById("keyView"),cv=document.getElementById("copyView"),curl=document.getElementById("copyURL"),qrv=document.getElementById("qrView"),qr=document.getElementById("qr"),s=document.getElementById("share"),sqr=document.getElementById("showQR"),sk=document.getElementById("showKey");function tC(e){"2rem"==e.style.top?(e.style.visibility="visible",e.style.top="0px",e.style.opacity=1):(e.style.top="2rem",e.style.opacity=0,setTimeout(()=>{e.style.visibility="hidden"},200))}function dN(e){e.style.display="none"}window.addEventListener("load",()=>{document.querySelector("#topActions").style.display="flex",qr.innerHTML=new QRCode({content:window.location.href,container:"svg-viewbox",join:!0,ecl:"L",padding:0}).svg()}),navigator.canShare?s.addEventListener("click",()=>{navigator.share({title:document.title,text:"You can view my Digital Business Card here:",url:window.location.href})}):s.addEventListener("click",()=>{tC(m),cv.style.display="flex",dN(qrv),ki&&dN(ki)}),sqr.addEventListener("click",()=>{tC(m),qrv.style.display="block",dN(cv),ki&&dN(ki)}),sk&&sk.addEventListener("click",()=>{tC(m),ki&&(ki.style.display="flex"),dN(cv),dN(qrv)}),c.addEventListener("click",()=>tC(m)),curl.addEventListener("click",async()=>{let e=curl.querySelectorAll(".iconColor")[1];await navigator.clipboard.writeText(window.location.href).then(t=>{e.innerText="Copied",setTimeout(()=>{e.innerText="Copy URL"},1e3)})});'
+        el.querySelector('body').appendChild(modals)
 
-            let mediaHandler = document.createElement('script')
-            mediaHandler.innerText =
-              'let pC=document.querySelectorAll(".pCtrl"),pP=document.querySelectorAll(".playPause"),srcs=document.querySelectorAll(".source");srcs.forEach(e=>{e.style.pointerEvents="none",e.removeAttribute("controls")}),pC.forEach((e,l)=>{e.style.display="flex";let r=e.querySelector(".currentTime"),s=e.querySelector(".seekBar"),t=e.querySelector(".playPause"),a=t.querySelector(".play"),c=t.querySelector(".pause");srcs[l].addEventListener("timeupdate",()=>{let e=srcs[l].currentTime,t=100/srcs[l].duration*e;s.value=t,100==t&&(s.value=0,a.style.display="block",c.style.display="none");let o=Math.floor(e/60),y=Math.floor(e%60);o.toString().length<2&&(o="0"+o),y.toString().length<2&&(y="0"+y),r.value=o+":"+y}),s.addEventListener("change",()=>{srcs[l].currentTime=srcs[l].duration*(parseInt(s.value)/100)}),t.addEventListener("click",()=>{srcs[l].paused?(srcs.forEach((e,r)=>{l!=r&&(e.paused||e.pause())}),pP.forEach((e,l)=>{let r=e.querySelector(".play"),s=e.querySelector(".pause");r.style.display="block",s.style.display="none"}),srcs[l].play(),a.style.display="none",c.style.display="block"):(srcs[l].pause(),c.style.display="none",a.style.display="block")})});'
-            if (this.featured.length) el.querySelector('body').appendChild(mediaHandler)
+        let mediaHandler = document.createElement('script')
+        mediaHandler.innerText =
+          'let pC=document.querySelectorAll(".pCtrl"),pP=document.querySelectorAll(".playPause"),srcs=document.querySelectorAll(".source");srcs.forEach(e=>{e.style.pointerEvents="none",e.removeAttribute("controls")}),pC.forEach((e,l)=>{e.style.display="flex";let r=e.querySelector(".currentTime"),s=e.querySelector(".seekBar"),t=e.querySelector(".playPause"),a=t.querySelector(".play"),c=t.querySelector(".pause");srcs[l].addEventListener("timeupdate",()=>{let e=srcs[l].currentTime,t=100/srcs[l].duration*e;s.value=t,100==t&&(s.value=0,a.style.display="block",c.style.display="none");let o=Math.floor(e/60),y=Math.floor(e%60);o.toString().length<2&&(o="0"+o),y.toString().length<2&&(y="0"+y),r.value=o+":"+y}),s.addEventListener("change",()=>{srcs[l].currentTime=srcs[l].duration*(parseInt(s.value)/100)}),t.addEventListener("click",()=>{srcs[l].paused?(srcs.forEach((e,r)=>{l!=r&&(e.paused||e.pause())}),pP.forEach((e,l)=>{let r=e.querySelector(".play"),s=e.querySelector(".pause");r.style.display="block",s.style.display="none"}),srcs[l].play(),a.style.display="none",c.style.display="block"):(srcs[l].pause(),c.style.display="none",a.style.display="block")})});'
+        if (this.featured.length) el.querySelector('body').appendChild(mediaHandler)
 
-            let tracker = this.getTrackingCode()
-            if (tracker) {
-              while (tracker.firstChild) {
-                el.head.appendChild(tracker.firstChild)
+        let tracker = this.getTrackingCode()
+        if (tracker) {
+          while (tracker.firstChild) {
+            el.head.appendChild(tracker.firstChild)
+          }
+        }
+
+        return `<!DOCTYPE html>${el.documentElement.outerHTML}`
+      },
+      addCurrentCardToZip(zip, username, name) {
+        const folder = zip.folder(username)
+        folder.file('index.html', this.buildHtmlDocument())
+        folder.file('style.min.css', this.getThemeCss())
+        folder.file('qrcode.min.js', QRCode)
+        folder.file(`${username}.vcf`, this.$refs.vCard.$refs.vCard.innerText)
+
+        for (const key in this.images) {
+          if (this.images[key].url) {
+            folder.file(`${key}.${this.images[key].ext}`, this.images[key].resized)
+          }
+        }
+
+        let hasFeaturedContent = this.featured.filter((item) => item.content.length).length
+        if (hasFeaturedContent) {
+          this.featured.forEach((section) => {
+            section.content.forEach((item) => {
+              if (item.contentType == 'media') {
+                folder.folder('media').file(`${this.getTitle(item.title)}.${item.ext}`, item.file)
+                if (item.type.match(/music|document/gi) && !item.info) {
+                  folder.folder('media').file(`${this.getTitle(item.title)}.${item.coverExt}`, item.cover)
+                }
+              } else if (item.contentType == 'product' && item.image) {
+                folder.folder('media').file(`${this.getTitle(item.image.title)}.${item.image.ext}`, item.image.file)
               }
-            }
-
-            let html = new Blob([`<!DOCTYPE html>${el.documentElement.outerHTML}`], { type: 'text/html' })
-            let theme = 1
-            switch (this.theme) {
-              case 1: theme = Theme1; break
-              case 2: theme = Theme2; break
-              case 3: theme = Theme3; break
-            }
-            let css = new Blob([theme], { type: 'text/css' })
-            let vCard = new Blob([this.$refs.vCard.$refs.vCard.innerText], { type: 'text/plain' })
-            let guide = new Blob(
-              ['<html><head><meta http-equiv="refresh" content="0; url=https://enbizcard.vishnuraghav.com/hosting-guide" /></head></html>'],
-              { type: 'text/html' }
-            )
-            let qrScript = new Blob([QRCode], { type: 'application/javascript' })
-
-            let username = this.username
-            let zip = new JSZip()
-            zip.folder(username).file('index.html', html)
-            zip.folder(username).file('style.min.css', css)
-            zip.folder(username).file('qrcode.min.js', qrScript)
-            zip.file('Hosting-Guide.html', guide)
-
-            for (const key in this.images) {
-              if (this.images[key].url) {
-                zip.folder(username).file(`${key}.${this.images[key].ext}`, this.images[key].resized)
-              }
-            }
-
-            let hasFeaturedContent = this.featured.filter((e) => e.content.length).length
-            if (hasFeaturedContent) {
-              this.featured.forEach((item) => {
-                item.content.forEach((item) => {
-                  if (item.contentType == 'media') {
-                    zip.folder(username).folder('media').file(`${this.getTitle(item.title)}.${item.ext}`, item.file)
-                    if (item.type.match(/music|document/gi)) {
-                      if (!item.info) {
-                        zip.folder(username).folder('media').file(`${this.getTitle(item.title)}.${item.coverExt}`, item.cover)
-                      }
-                    }
-                  } else if (item.contentType == 'product' && item.image) {
-                    zip.folder(username).folder('media').file(`${this.getTitle(item.image.title)}.${item.image.ext}`, item.image.file)
-                  }
-                })
-              })
-            }
-
-            let name = this.getFullname
-            if (this.pubKeyIsValid) {
-              zip.folder(username).file(`${name}'s public key.asc`, this.genInfo.key)
-            }
-
-            zip.folder(username).file(`${username}.vcf`, vCard)
-            zip.generateAsync({ type: 'blob' }).then(function (zip) {
-              saveAs(zip, `${name}'s Digital Business Card.zip`)
             })
-            this.PreviewMode = true
-          }, 250)
+          })
+        }
+
+        if (this.pubKeyIsValid) {
+          folder.file(`${name}'s public key.asc`, this.genInfo.key)
+        }
+      },
+      getEditorSnapshot() {
+        return {
+          genInfo: { ...this.genInfo },
+          primaryActions: this.primaryActions.map((action) => ({ ...action })),
+          secondaryActions: this.secondaryActions.map((action) => ({ ...action })),
+          hostedURL: this.hostedURL,
+          PreviewMode: this.PreviewMode,
+        }
+      },
+      restoreEditorSnapshot(snapshot) {
+        this.genInfo = { ...snapshot.genInfo }
+        this.primaryActions = snapshot.primaryActions.map((action) => ({ ...action }))
+        this.secondaryActions = snapshot.secondaryActions.map((action) => ({ ...action }))
+        this.hostedURL = snapshot.hostedURL
+        this.PreviewMode = snapshot.PreviewMode
+      },
+      mergeBulkActions(baseActions, importedActions) {
+        const actionMap = new Map()
+        baseActions.forEach((action) => {
+          actionMap.set(action.name, { ...action })
+        })
+        importedActions.forEach((action) => {
+          actionMap.set(action.name, { ...action })
+        })
+        return Array.from(actionMap.values()).sort((a, b) => a.order - b.order)
+      },
+      applyBulkRecord(baseSnapshot, record) {
+        this.genInfo = {
+          ...baseSnapshot.genInfo,
+          ...Object.fromEntries(
+            Object.entries(record.genInfo).filter(([, value]) => value !== null && value !== '')
+          ),
+        }
+        this.primaryActions = this.mergeBulkActions(baseSnapshot.primaryActions, record.primaryActions)
+        this.secondaryActions = baseSnapshot.secondaryActions.map((action) => ({ ...action }))
+        this.hostedURL = record.hostedURL || baseSnapshot.hostedURL
+      },
+      async downloadPackage() {
+        if (!this.downloadChecked) return
+
+        this.PreviewMode = false
+        try {
+          await this.$nextTick()
+          await this.waitForPreviewRender()
+          const zip = new JSZip()
+          const name = this.getFullname || this.username
+          this.addCurrentCardToZip(zip, this.username, name)
+          const blob = await zip.generateAsync({ type: 'blob' })
+          saveAs(blob, `${name}'s Digital Business Card.zip`)
+        } finally {
+          this.PreviewMode = true
+        }
+      },
+      async downloadBulkPackage() {
+        if (!this.canDownloadBulk) return
+
+        const snapshot = this.getEditorSnapshot()
+        const baseSnapshot = this.getEditorSnapshot()
+        this.bulkImport.exporting = true
+        this.PreviewMode = false
+
+        try {
+          const zip = new JSZip()
+
+          for (const record of this.bulkImport.records) {
+            this.applyBulkRecord(baseSnapshot, record)
+            await this.$nextTick()
+            await this.waitForPreviewRender()
+            const name = this.getFullname || record.username
+            this.addCurrentCardToZip(zip, record.username, name)
+          }
+
+          const blob = await zip.generateAsync({ type: 'blob' })
+          saveAs(blob, `Digital Business Cards (${this.bulkImport.records.length}).zip`)
+        } finally {
+          this.restoreEditorSnapshot(snapshot)
+          this.bulkImport.exporting = false
         }
       },
     },

@@ -3,11 +3,11 @@
     <div class="relative" style="line-height: 0">
       <input
         v-model="downloadCheckList[index].checked"
-        class="checkbox cursor-pointer appearance-none bg-black h-12 w-12 border-transparent rounded border transition-colors duration-200 checked:bg-emerald-600 checked:border-emerald-600 focus:outline-none"
+        class="checkbox cursor-pointer appearance-none bg-blue-100 h-12 w-12 border-blue-200 rounded border transition-colors duration-200 checked:bg-blue-800 checked:border-blue-800 focus:outline-none"
         :class="
           downloadCheckList[index].checked
             ? 'hover:border-transparent focus:border-transparent'
-            : 'hover:border-gray-600 focus:border-gray-600'
+            : 'hover:border-blue-400 focus:border-blue-400'
         "
         type="checkbox"
         :id="'check' + index"

@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="#10b981" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" clip-rule="evenodd" viewBox="0 0 512 412"><path d="M115.96 384.67a38.44 38.44 0 0 0 36.57 26.67 38.41 38.41 0 0 0 0-76.8 38.44 38.44 0 0 0-35.81 24.53H25.6V26.27h460.8v332.8h-93.26a38.43 38.43 0 0 0-35.81-24.53 38.41 38.41 0 0 0 0 76.8 38.44 38.44 0 0 0 36.57-26.67h105.3a12.8 12.8 0 0 0 12.8-12.8V13.47A12.8 12.8 0 0 0 499.2.67H12.8A12.8 12.8 0 0 0 0 13.47v358.4a12.8 12.8 0 0 0 12.8 12.8zm138.97-50.13a38.41 38.41 0 0 0 0 76.8 38.41 38.41 0 0 0 0-76.8zm-102.4 25.6a12.8 12.8 0 1 1-.01 25.6 12.8 12.8 0 0 1 .01-25.6zm102.4 0a12.8 12.8 0 1 1-.01 25.6 12.8 12.8 0 0 1 .01-25.6zm102.4 0a12.8 12.8 0 1 1-.01 25.6 12.8 12.8 0 0 1 .01-25.6zM153.6 128.67c-35.32 0-64 28.67-64 64 0 35.32 28.68 64 64 64s64-28.68 64-64c0-35.33-28.68-64-64-64zm204.8 76.8h-89.6a12.8 12.8 0 0 0 0 25.6h89.6a12.8 12.8 0 0 0 0-25.6zm-204.8-51.2a38.41 38.41 0 0 1 0 76.8 38.41 38.41 0 0 1 0-76.8zm115.2 25.6h139.93a12.8 12.8 0 0 0 0-25.6H268.8a12.8 12.8 0 0 0 0 25.6z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 820" role="img" aria-label="Spectrum Credit Ltd">
+  <title>Spectrum Credit Ltd</title>
+  <defs>
+    <style>
+      .spectrum-blue{fill:#31459a}
+      .spectrum-grey{fill:#b9b6b6}
+      .spectrum-word{font-family:Arial Black,Arial,sans-serif;font-weight:900;letter-spacing:-18px}
+      .spectrum-sub{font-family:Arial Black,Arial,sans-serif;font-weight:900;letter-spacing:-6px}
+      .spectrum-tag{font-family:Arial Black,Arial,sans-serif;font-weight:900;letter-spacing:3px}
+    </style>
+  </defs>
+  <path class="spectrum-grey" d="M349 0 703 532H0L349 0Z"/>
+  <path class="spectrum-blue" d="M207 185c12-9 23 1 15 12-68 86-91 172-63 242 46 114 207 159 386 131 89-14 172-47 230-91 15-12 28 2 14 15-76 70-205 121-354 134-204 18-365-46-402-155-30-87 32-206 174-288Z"/>
+  <text class="spectrum-blue spectrum-word" x="408" y="431" font-size="252">SPECTRUM</text>
+  <text class="spectrum-grey spectrum-sub" x="1185" y="593" font-size="152">CREDIT LTD</text>
+  <text class="spectrum-grey spectrum-tag" x="390" y="790" font-size="118">There when you need us</text>
+</svg>

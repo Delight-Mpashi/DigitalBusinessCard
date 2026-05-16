@@ -15,19 +15,19 @@ export default {
    */
   meta: {
     ogType: 'website',
-    ogImage: '/maskable_512.png',
+    ogImage: '/logo.svg',
     // ogUrl: false,
-    ogTitle: 'EnBizCard - An Open-Source Digital Business Card Generator',
+    ogTitle: 'Spectrum Credit Ltd',
     ogDescription:
-      'EnBizCard helps you create beautiful, responsive HTML-based digital business cards that can be hosted on your website.',
-    ogSiteName: 'EnBizCard - An Open-Source Digital Business Card Generator',
-    theme_color: '#111827',
-    author: 'Vishnu Raghav',
+      'spectrum helps you create beautiful, responsive HTML-based digital business cards that can be hosted on your website.',
+    ogSiteName: 'Spectrum Credit Ltd',
+    theme_color: '#ffffff',
+    author: 'Spectrum Credit Ltd',
     lang: 'en',
-    name: 'EnBizCard - An Open-Source Digital Business Card Generator',
+    name: 'Spectrum Credit Ltd',
   },
   head: {
-    title: 'EnBizCard - An Open-Source Digital Business Card Generator',
+    title: 'Spectrum Credit Ltd',
     meta: [
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -35,13 +35,13 @@ export default {
         hid: 'description',
         name: 'description',
         content:
-          'EnBizCard helps you create beautiful, responsive HTML-based digital business cards that can be hosted on your website.',
+          'spectrum helps you create beautiful, responsive HTML-based digital business cards that can be hosted on your website.',
       },
       {
         hid: 'msapplication-TileColor',
         name: 'msapplication-TileColor',
         property: 'msapplication-TileColor',
-        content: '#111827',
+        content: '#ffffff',
       },
       {
         hid: 'msapplication-TileImage',
@@ -51,6 +51,11 @@ export default {
       },
     ],
     link: [
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: '/logo.svg',
+      },
       {
         rel: 'icon',
         type: 'image/x-icon',
@@ -73,19 +78,19 @@ export default {
       },
       {
         rel: 'mask-icon',
-        color: '#111827',
+        color: '#31459a',
         href: '/safari-pinned-tab.svg',
       },
     ],
     script: [{ src: '/qrcode.min.js' }],
   },
   manifest: {
-    name: 'EnBizCard - An Open-Source Digital Business Card Generator',
-    short_name: 'EnBizCard',
+    name: 'Spectrum Credit Ltd',
+    short_name: 'Spectrum',
     start_url: '/',
     display: 'standalone',
-    theme_color: '#111827',
-    background_color: '#111827',
+    theme_color: '#ffffff',
+    background_color: '#ffffff',
     display: 'standalone',
     icons: [
       {
@@ -209,11 +214,30 @@ export default {
    ** Nuxt.js modules
    */
   modules: [['@nuxtjs/pwa', { icon: false }]],
+  pwa: {
+    meta: {
+      title: 'Spectrum Credit Ltd',
+      author: 'Spectrum Credit Ltd',
+      description:
+        'spectrum helps you create beautiful, responsive HTML-based digital business cards that can be hosted on your website.',
+      ogSiteName: 'Spectrum Credit Ltd',
+      ogTitle: 'Spectrum Credit Ltd',
+      ogDescription:
+        'spectrum helps you create beautiful, responsive HTML-based digital business cards that can be hosted on your website.',
+    },
+    manifest: {
+      name: 'Spectrum Credit Ltd',
+      short_name: 'Spectrum',
+    },
+  },
   /*
    ** Build configuration
    ** See https://nuxtjs.org/api/configuration-build/
    */
   build: {
+    terser: {
+      parallel: false,
+    },
     extend(config) {
       config.module.rules.push({
         test: /\.min.css|\.min.js$/,

@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-gray-900">
+  <div class="bg-white" style="color: #31459a">
     <Nuxt />
   </div>
 </template>
@@ -24,7 +24,8 @@ export default {
 }
 html {
   font-family: 'Nunito', sans-serif;
-  background: #2d3748;
+  background: #fff;
+  color: #31459a;
   font-weight: 400;
   font-size: 16px;
   -ms-text-size-adjust: 100%;
@@ -32,6 +33,10 @@ html {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
+}
+body {
+  background: #fff;
+  color: #31459a;
 }
 
 .stepC {

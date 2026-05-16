@@ -4,20 +4,20 @@
     class="flex justify-center fixed top-0 left-0 right-0 bottom-0 items-center z-30 bg-black bg-opacity-80"
   >
     <div
-      class="flex flex-col items-center notification content bg-gray-800 text-gray-100 rounded relative z-50 max-w-sm mx-4 p-2"
+      class="flex flex-col items-center notification content bg-white text-blue-900 rounded relative z-50 max-w-sm mx-4 p-2"
     >
       <div class="mb-2 max-w-sm max-h-80">
         <img ref="image" :src="src" />
       </div>
       <div class="flex">
         <button
-          class="p-3 font-extrabold rounded tracking-wide focus:outline-none select-none bg-gray-700 mr-2 hover:bg-gray-600 focus:bg-gray-600 transition-colors duration-200"
+          class="p-3 font-extrabold rounded tracking-wide focus:outline-none select-none bg-blue-100 mr-2 hover:bg-blue-200 focus:bg-blue-200 transition-colors duration-200"
           @click="$emit('closeCropper')"
         >
           Cancel
         </button>
         <button
-          class="font-extrabold leading-none tracking-wide select-none shrink-0 p-3 text-white bg-emerald-600 rounded hover:bg-emerald-500 focus:bg-emerald-500 transition-colors duration-200 focus:outline-none"
+          class="font-extrabold leading-none tracking-wide select-none shrink-0 p-3 text-white bg-blue-800 rounded hover:bg-blue-700 focus:bg-blue-700 transition-colors duration-200 focus:outline-none"
           @click="cropPhoto"
         >
           Crop photo

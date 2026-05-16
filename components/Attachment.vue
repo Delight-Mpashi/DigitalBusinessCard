@@ -1,4 +1,4 @@
-+<template>
+<template>
   <div class="flex mt-6">
     <transition name="list">
       <Cropper
@@ -26,10 +26,10 @@
       />
       <button
         v-if="!imageAttached"
-        class="p-3 rounded bg-gray-700 cursor-pointer hover:bg-gray-600 focus:bg-gray-600 transition-colors duration-200 focus:outline-none"
+        class="p-3 rounded bg-blue-100 text-blue-900 cursor-pointer hover:bg-blue-200 focus:bg-blue-200 transition-colors duration-200 focus:outline-none"
         @click="attachFile(null, type, false)"
         :class="
-          dragOver ? 'bg-gray-900 outline-white' : 'bg-gray-700 border-none'
+          dragOver ? 'bg-blue-200 outline-blue-800' : 'bg-blue-100 border-none'
         "
         :aria-label="label"
         @drop.prevent="attachFile($event, type, true)"
@@ -53,11 +53,11 @@
       </button>
       <p v-if="!imageAttached" class="ml-3 leading-none">
         {{ label
-        }}<span class="text-sm text-gray-400"><br />{{ description }}</span>
+        }}<span class="text-sm text-blue-700"><br />{{ description }}</span>
       </p>
       <button
         v-else
-        class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-gray-700 focus:bg-gray-700 transition-colors duration-200"
+        class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-blue-100 focus:bg-blue-100 transition-colors duration-200"
         @click="content[type].url = null"
         :aria-label="`Remove ${type}`"
         :title="`Remove ${type}`"

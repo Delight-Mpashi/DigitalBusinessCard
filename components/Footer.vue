@@ -12,14 +12,14 @@
       </p> -->
       <p class="font-extrabold text-xl mt-2 leading-tight">Spectrum Credit Limited</p>
     </div>
-    <p class="mt-6 text-center text-gray-400">
-      Made with by
+    <p class="mt-6 text-center text-blue-700">
+      There When
       <a
-        class="underline text-emerald-600 font-extrabold hover:text-emerald-500 focus:text-emerald-500 transition-colors duration-200"
+        class="underline text-blue-800 font-extrabold hover:text-blue-700 focus:text-blue-700 transition-colors duration-200"
         href="#"
         target="_blank"
         rel="noopener noreferrer"
-        >Delight Mpashi</a
+        >You Need Us.</a
       >
     </p>
 

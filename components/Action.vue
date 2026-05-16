@@ -30,7 +30,7 @@
       />
     </div>
     <button
-      class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-gray-700 focus:bg-gray-700 transition-colors duration-200"
+      class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-blue-100 focus:bg-blue-100 transition-colors duration-200"
       @click="removeAction(name, index)"
       :aria-label="'Remove ' + item.label"
       title="Remove field"

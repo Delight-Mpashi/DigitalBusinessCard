@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col w-full mt-6 bg-gray-800 rounded">
+  <div class="flex flex-col w-full mt-6 bg-white rounded">
     <div class="flex justify-between">
       <div class="flex items-center w-full">
         <div
@@ -24,7 +24,7 @@
         </div>
       </div>
       <button
-        class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-gray-700 focus:bg-gray-700 transition-colors duration-200"
+        class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-blue-100 focus:bg-blue-100 transition-colors duration-200"
         @click="featured.splice(index, 1)"
         aria-label="Remove section"
         title="Remove section"
@@ -59,7 +59,7 @@
               ></div>
             </button>
             <img
-              class="w-12 h-12 rounded-l object-contain shrink-0 bg-gray-700"
+              class="w-12 h-12 rounded-l object-contain shrink-0 bg-blue-100"
               v-if="
                 item.type == 'image'
                   ? item.dataURI
@@ -72,7 +72,7 @@
             />
             <a
               v-else
-              class="w-12 h-12 bg-gray-900 flex items-center justify-center text-center text-xs rounded-l shrink-0 leading-none select-none cursor-pointer"
+              class="w-12 h-12 bg-blue-100 flex items-center justify-center text-center text-xs rounded-l shrink-0 leading-none select-none cursor-pointer"
               target="_blank"
               href="https://duckduckgo.com/?q=Add+ID3+tags+to+mp3+file"
             >
@@ -90,7 +90,7 @@
               />
             </div>
             <button
-              class="p-1 m-2 self-end shrink-0 focus:outline-none rounded hover:bg-gray-700 focus:bg-gray-700 transition-colors duration-200"
+              class="p-1 m-2 self-end shrink-0 focus:outline-none rounded hover:bg-blue-100 focus:bg-blue-100 transition-colors duration-200"
               @click="removeItem(i)"
               aria-label="Remove media"
               title="Remove media"
@@ -135,7 +135,7 @@
               ></textarea>
             </div>
             <button
-              class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-gray-700 focus:bg-gray-700 transition-colors duration-200"
+              class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-blue-100 focus:bg-blue-100 transition-colors duration-200"
               @click="removeItem(i)"
               aria-label="Remove text"
               title="Remove text"
@@ -168,7 +168,7 @@
               />
             </div>
             <button
-              class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-gray-700 focus:bg-gray-700 transition-colors duration-200"
+              class="p-1 m-2 shrink-0 focus:outline-none rounded hover:bg-blue-100 focus:bg-blue-100 transition-colors duration-200"
               @click="removeItem(i)"
               aria-label="Remove field"
               title="Remove field"
@@ -187,11 +187,11 @@
       :class="{ 'mt-4': hasContent }"
     >
       <button
-        class="flex items-center p-3 rounded cursor-pointer bg-gray-700 hover:bg-gray-600 focus:bg-gray-600 transition-colors duration-200 focus:outline-none"
+        class="flex items-center p-3 rounded cursor-pointer bg-blue-100 hover:bg-blue-200 focus:bg-blue-200 transition-colors duration-200 focus:outline-none"
         @click="attachMedia()"
         aria-label="Add media"
         :class="
-          dragOver ? 'bg-gray-900 outline-white' : 'bg-gray-700 border-none'
+          dragOver ? 'bg-blue-100 outline-white' : 'bg-blue-100 border-none'
         "
         @drop.prevent="fileLoaded($event, true)"
         @dragleave.prevent.self="dragOver = false"
@@ -212,7 +212,7 @@
         <p class="leading-none">Add media</p>
       </button>
       <button
-        class="flex items-center p-3 rounded cursor-pointer bg-gray-700 hover:bg-gray-600 focus:bg-gray-600 transition-colors duration-200 focus:outline-none"
+        class="flex items-center p-3 rounded cursor-pointer bg-blue-100 hover:bg-blue-200 focus:bg-blue-200 transition-colors duration-200 focus:outline-none"
         @click="addLink()"
         aria-label="Embed media"
       >
@@ -223,7 +223,7 @@
         <p class="leading-none">Embed media</p>
       </button>
       <button
-        class="flex items-center p-3 rounded cursor-pointer bg-gray-700 hover:bg-gray-600 focus:bg-gray-600 transition-colors duration-200 focus:outline-none"
+        class="flex items-center p-3 rounded cursor-pointer bg-blue-100 hover:bg-blue-200 focus:bg-blue-200 transition-colors duration-200 focus:outline-none"
         @click="addProduct()"
         aria-label="Add product"
       >
@@ -234,7 +234,7 @@
         <p class="leading-none">Add product</p>
       </button>
       <button
-        class="flex items-center p-3 rounded cursor-pointer bg-gray-700 hover:bg-gray-600 focus:bg-gray-600 transition-colors duration-200 focus:outline-none"
+        class="flex items-center p-3 rounded cursor-pointer bg-blue-100 hover:bg-blue-200 focus:bg-blue-200 transition-colors duration-200 focus:outline-none"
         @click="addText()"
         aria-label="Add text"
       >
